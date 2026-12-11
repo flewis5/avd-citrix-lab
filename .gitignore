@@ -1,0 +1,16 @@
+# Never commit keys, secrets or exported credentials
+*.pem
+*.pfx
+*.key
+id_rsa*
+id_ed25519*
+.env
+*.publishsettings
+# Citrix Cloud API secure client files
+secureclient*.csv
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

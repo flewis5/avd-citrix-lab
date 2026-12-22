@@ -115,7 +115,7 @@ const hh = h => String(((h % 24) + 24) % 24).padStart(2, '0') + ':00';
 function loc(s) {
   if (s == null || String(s).indexOf('{') < 0) return s;
   const C = CTRY();
-  const v = { where: C.where, city2: C.city2, site: C.site, rg: C.rg, law: C.law, tz: C.tz, azRegion: C.az.region, azName: C.az.name, azPair: C.az.pairName, dom: C.dom, abroad: C.abroad, short: C.short };
+  const v = { where: C.where, city2: C.city2, site: C.site, rg: C.rg, law: C.law, tz: C.tz, tzShort: C.tzShort, azRegion: C.az.region, azName: C.az.name, azPair: C.az.pairName, dom: C.dom, abroad: C.abroad, short: C.short };
   return String(s).replace(/\{(\w+)(?::(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?))?\}/g, (all, k, uk, us) => {
     if (k === 'm' && uk) { const n = C.key === 'us' ? us : uk; return (C.cur === 'GBP' ? '£' : '$') + (n.indexOf('.') >= 0 ? (+n).toFixed(2) : n); }
     return v[k] != null ? v[k] : all;
@@ -131,9 +131,11 @@ function progress() {
 }
 
 // ================= SHELL =================
-const TABS = [['start', 'Start here'], ['basics', 'VDI basics'], ['design', 'Design and size'], ['choose', 'AVD or Citrix?'], ['lockdown', 'Lockdown'], ['console', 'Console lab'], ['script', 'Script lab'], ['costs', 'Costs'], ['missions', 'Missions'], ['academy', 'Academy'], ['interview', 'Interview prep']];
+const TABS = [['start', 'Start here'], ['basics', 'VDI basics'], ['design', 'Design and size'], ['choose', 'AVD or Citrix?'], ['lockdown', 'Lockdown'], ['console', 'Console lab'], ['script', 'Script lab'], ['costs', 'Costs'], ['missions', 'Missions'], ['trouble', 'Troubleshooting'], ['videos', 'Videos'], ['handbook', 'Handbook'], ['academy', 'Academy'], ['interview', 'Interview prep']];
 const VIEWS = {};
 const after = [];
+// Extra handlers for the shared add-ons (videos, handbook, troubleshooting): each returns true when it handled the event.
+const ON_CHANGE = [], ON_INPUT = [], ON_KEY = [];
 const BGS = [['default', 'Default', '#ffffff'], ['sky', 'Sky', '#3b82f6'], ['mint', 'Mint', '#10b981'], ['sand', 'Sand', '#d4a017'], ['lilac', 'Lilac', '#8b5cf6'], ['rose', 'Rose', '#f43f5e'], ['slate', 'Slate', '#64748b']];
 const HEX = /^#[0-9a-f]{6}$/i;
 function applyBg() {
@@ -182,6 +184,9 @@ VIEWS.start = () => {
     ['script', 'Script it', 'Az PowerShell to build and run AVD, lock down the image, and the Citrix SDK.', anyTerm],
     ['costs', 'Check the costs', 'Always on, autoscale, personal desktops and Citrix, side by side.', S.done.costs],
     ['missions', 'Take on missions', 'Fifty client briefs and twenty fault tickets.', Object.keys(S.missionsDone).length > 0],
+    ['trouble', 'Troubleshoot real faults', 'Twelve cases on simulated AVD and Citrix estates: read the logs, find the cause, fix it.', !!(S.trb && S.trb.c && Object.values(S.trb.c).some(x => x && x.done))],
+    ['videos', 'Watch the videos', 'Explainers, a walkthrough of every console screen, and a fix-it video for every fault.', !!(S.vid && Object.keys(S.vid.watched || {}).length)],
+    ['handbook', 'Keep the handbook open', 'PowerShell, ports, FSLogix settings, error messages and playbooks for AVD and Citrix.', !!(S.done['handbook:avd'] || S.done['handbook:citrix'])],
     ['academy', 'Learn and revise', 'Seven short modules, quizzes and interview prep.', MODULES.some(modDone)]];
   return `<div class="page">
   <section class="hero">
@@ -504,10 +509,11 @@ function boot(data) {
     const el = e.target;
     if (el.id === 'bgPick') { S.bg = 'custom'; S.bgCustom = el.value; applyBg(); save(); return; }
     if (el.dataset.b) { setPath(el.dataset.b, bindVal(el)); if (el.dataset.b.startsWith('design.')) S.done.designed = true; if (textLike(el)) softRender(); else render(); return; }
+    if (ON_CHANGE.some(f => f(el, e))) return;
     simChange(el, e);
   });
-  document.addEventListener('input', e => { if (e.target.id === 'bgPick') { S.bg = 'custom'; S.bgCustom = e.target.value; applyBg(); save(); return; } simInput(e.target, e); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) closeModal(); simKey(e); });
+  document.addEventListener('input', e => { if (e.target.id === 'bgPick') { S.bg = 'custom'; S.bgCustom = e.target.value; applyBg(); save(); return; } if (ON_INPUT.some(f => f(e.target, e))) return; simInput(e.target, e); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) closeModal(); if (ON_KEY.some(f => f(e))) return; simKey(e); });
   window.addEventListener('hashchange', () => { const t = (location.hash || '').slice(1); if (TABS.some(x => x[0] === t) && t !== S.tab) { S.tab = t; render(); } });
   render();
 }

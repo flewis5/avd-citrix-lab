@@ -22,10 +22,10 @@ BOOT = (
 
 
 def main() -> None:
-    css = (SRC / "styles.css").read_text(encoding="utf-8").strip()
+    css = "\n".join((SRC / name).read_text(encoding="utf-8").strip() for name in ("styles.css", "xstyles.css"))
     js = "\n".join(
         (SRC / name).read_text(encoding="utf-8").strip()
-        for name in ("data.js", "data_lock.js", "data_content.js", "calc.js", "app.js", "arch.js", "basics.js", "choose.js", "lock.js", "console.js", "term.js")
+        for name in ("data.js", "data_lock.js", "data_content.js", "calc.js", "app.js", "arch.js", "basics.js", "choose.js", "lock.js", "console.js", "term.js", "xexplain.js", "xhb.js", "xtrb.js", "xcases.js", "xcases2.js", "xcon.js", "xlab.js", "xvideos.js", "xhandbook.js", "xtrouble.js")
     )
     js += "\n// ---- start ----\n" + BOOT
     if "</script" in js.lower():

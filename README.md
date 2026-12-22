@@ -19,6 +19,9 @@ It is one self-contained web page: open `index.html` in a browser, host it on Gi
 | Script lab | A simulated PowerShell terminal that checks parameters, order and values: build AVD, autoscale and day-to-day jobs, lock down the golden image, and the Citrix DaaS SDK. |
 | Costs | The same users priced six ways: 24/7, reserved, scaling plan, Start VM on Connect, personal desktops and Citrix DaaS. |
 | Missions | Fifty client briefs from Starter to Advanced, checked live, with hints and worked solutions, plus twenty real-world fault tickets with the portal and PowerShell fix. |
+| Troubleshooting | Twelve real faults on simulated estates, six for Azure Virtual Desktop and six for Citrix DaaS: a scaling plan that logs people off at five, empty desktops on a host built from a new image, Start VM on Connect without its role, profiles broken by a private endpoint's DNS, a missing single sign-on property, hosts cut off by a firewall route, a delivery group left in maintenance mode, the wrong group on an admin desktop, Autoscale starting too late, a lockdown policy assigned to an empty group, an expired hosting connection secret and machines on dead DNS servers. Read the logs, the settings, the network, who has access and the command output, pin the evidence, name the cause, then choose the fixes and watch the estate prove them. |
+| Videos | Videos that play inside the page, with chapters, captions, a transcript and an optional voice-over read by your device: eight explainers (how AVD fits together, sizing and scaling, FSLogix, signing in, Intune lockdown, how the connection travels, Citrix DaaS, costs), a walkthrough of every console lab screen from its defaults to the safe answer, and a fix-it video for every fault ticket and troubleshooting case. |
+| Handbook | A searchable reference for Azure Virtual Desktop and for Citrix DaaS: consoles, PowerShell, sizing or building blocks, network and ports, FSLogix settings or lockdown policies, error messages, limits, playbooks and a glossary. One search also finds the matching tickets and cases. Copy it or download it as Markdown. |
 | Academy and Interview prep | Seven short modules with quizzes, an AVD, Citrix and RDS translator, and twenty interview questions with model answers. |
 
 Every price and region follows the country you pick: **UK** (UK South, pounds) or **US** (East US, dollars). There is a background colour setting, and the page follows your device's light or dark mode.
@@ -37,6 +40,9 @@ src/
   calc.js                                  sizing, autoscale and cost model, lockdown scoring (pure functions)
   app.js, arch.js, basics.js, choose.js, lock.js, console.js, term.js   the views
   styles.css, shell.html
+  xvideos.js, xhandbook.js, xtrouble.js, xcon.js, xstyles.css   the shared engines for the videos, handbook and troubleshooting lab
+  xlab.js                                  connects them to this lab
+  xexplain.js, xhb.js, xtrb.js, xcases.js, xcases2.js   explainer videos, handbooks, the simulated estates and the twelve cases
 scripts/   real PowerShell for Azure, the golden image and Citrix (see scripts/README.md)
 docs/      lockdown baseline, AVD or Citrix, sizing and autoscale, prices and sources
 ```
